@@ -280,20 +280,21 @@ export const CrocodileTearsOverlay: React.FC<CrocodileTearsOverlayProps> = ({
 
   const t = elapsedMs / 1000;
 
-  // Approximate character eye-level screen position following zoom & pan
-  // Default zz798 eyeY is at 0.233 of canvas height (normalized y ≈ +0.534 above center)
+  // Exact viewport-height-locked alignment to zz798 eyes:
+  // Eye-to-eye distance = 78/1536 (5.08% of char height); fx_anime_tears spout span = 41.4% of image width
+  // => tearWidthVh = (0.0508 / 0.414) * 96 * zoom ≈ 11.8 * zoom (in vh units so it scales cleanly on any aspect ratio!)
   const zoom = renderOptions.zoom;
-  const tearTopPct = 50 - 25.5 * zoom - renderOptions.panY * 48;
-  const tearLeftPct = 50 + renderOptions.panX * 48;
-  const tearWidthPx = Math.round(138 * zoom);
+  const tearTopPct = 50 - 24.2 * zoom - renderOptions.panY * 50;
+  const tearLeftPct = 50 + renderOptions.panX * 50;
+  const tearWidthVh = 11.8 * zoom;
 
   // Act 1: Tears pouring (0.05s - 3.55s)
   const tearOpacity =
     t < 3.55
       ? smoothstep(0.05, 0.28, t) * (1 - smoothstep(3.32, 3.55, t))
       : 0;
-  const tearShakeX = Math.sin(t * 17.5) * 4;
-  const tearBounceY = Math.sin(t * 24) * 2.5;
+  const tearShakeX = Math.sin(t * 17.5) * 3.5 * zoom;
+  const tearBounceY = Math.sin(t * 11.5) * 2.0 * zoom;
 
   // Act 2A: 藏宝图 full-stage centerpiece (2.95s - 5.95s)
   const mapIn = smoothstep(2.95, 3.4, t);
@@ -332,7 +333,7 @@ export const CrocodileTearsOverlay: React.FC<CrocodileTearsOverlayProps> = ({
             position: 'absolute',
             left: `${tearLeftPct}%`,
             top: `${tearTopPct}%`,
-            width: `${tearWidthPx}px`,
+            width: `${tearWidthVh}vh`,
             transform: `translate(-50%, 0) translate(${tearShakeX}px, ${tearBounceY}px)`,
             opacity: tearOpacity * 0.92,
             filter: 'drop-shadow(0 4px 12px rgba(72, 182, 255, 0.45))',

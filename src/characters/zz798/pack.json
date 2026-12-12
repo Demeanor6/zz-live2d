@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "zz798",
+  "creator": {
+    "name": "朝朝798",
+    "url": ""
+  },
+  "order": -1,
+  "accent": "#8E5CC8",
+  "assetBase": "./characters/zz798",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 8
+    }
+  },
+  "license": "Personal / Non-Commercial",
+  "i18n": {
+    "zh-CN": {
+      "name": "朝朝798",
+      "studioTitle": "朝朝798 Studio",
+      "tagline": "皇冠小鳄鱼 · 43 件精细拆层",
+      "featureHint": "紫眸果冻眼、白玫瑰与皇冠鳄鱼发饰、蕾丝蓬蓬裙随动作摇曳",
+      "keywords": "朝朝798 zz798 chaochao 鳄鱼 玫瑰 偶像 蕾丝裙 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "朝朝798",
+      "studioTitle": "朝朝798 Studio",
+      "tagline": "皇冠小鱷魚 · 43 件精細拆層",
+      "featureHint": "紫眸果凍眼、白玫瑰與皇冠鱷魚髮飾、蕾絲蓬蓬裙隨動作搖曳",
+      "keywords": "朝朝798 zz798 chaochao 鱷魚 玫瑰 偶像 蕾絲裙 換角色 switch character"
+    },
+    "en": {
+      "name": "Chaochao 798",
+      "studioTitle": "Chaochao 798 Studio",
+      "tagline": "Crowned Croc Idol · 43 Parts",
+      "featureHint": "Violet jelly eyes, white rose & crowned crocodile clips, swaying lace idol gown",
+      "keywords": "zz798 chaochao 798 idol crocodile rose lace dress switch character"
+    },
+    "ja": {
+      "name": "朝朝798",
+      "studioTitle": "朝朝798 Studio",
+      "tagline": "王冠ワニのアイドル · 43パーツ",
+      "featureHint": "紫のぷるぷる瞳、白バラ＆王冠ワニの髪飾り、レースドレスが揺れます",
+      "keywords": "朝朝798 zz798 アイドル ワニ バラ ドレス キャラ切替"
+    },
+    "ko": {
+      "name": "차오차오 798",
+      "studioTitle": "차오차오 798 Studio",
+      "tagline": "왕관 악어 아이돌 · 43파츠",
+      "featureHint": "보라빛 젤리 눈, 흰 장미·왕관 악어 헤어핀, 레이스 드레스가 자연스럽게 흔들립니다",
+      "keywords": "차오차오798 zz798 아이돌 악어 장미 드레스 캐릭터 전환"
+    }
+  }
+}

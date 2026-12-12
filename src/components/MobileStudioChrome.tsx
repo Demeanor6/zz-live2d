@@ -120,6 +120,10 @@ interface MobileStudioChromeProps {
   onExportRigJson: () => void;
   onExportCubism: () => void;
   cubismExportBusy: boolean;
+  crocodileTearsActive?: boolean;
+  onTriggerCrocodileTears?: () => void;
+  steppedFootActive?: boolean;
+  onTriggerSteppedFoot?: () => void;
 }
 
 const MODE_ITEMS: Array<{ id: TrackingMode; label: string; icon: React.ReactNode }> = [
@@ -206,6 +210,10 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   onExportRigJson,
   onExportCubism,
   cubismExportBusy,
+  crocodileTearsActive = false,
+  onTriggerCrocodileTears,
+  steppedFootActive = false,
+  onTriggerSteppedFoot,
 }) => {
   const { locale, t, getModeLabel } = useI18n();
   const speechDict = useSpeechDict();
@@ -513,6 +521,59 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                     );
                   })}
                 </div>
+
+                {(onTriggerCrocodileTears || onTriggerSteppedFoot) && (
+                  <div className="grid grid-cols-2 gap-2">
+                    {onTriggerCrocodileTears && (
+                      <button
+                        type="button"
+                        data-action-crocodile-tears=""
+                        aria-pressed={crocodileTearsActive}
+                        onClick={() => {
+                          onTriggerCrocodileTears();
+                          if (!crocodileTearsActive) onChangeSheet(null);
+                        }}
+                        className="md3-interactive h-10 px-2.5 rounded-[12px] text-[12.5px] font-semibold cursor-pointer flex items-center justify-center gap-1.5"
+                        style={{
+                          background: crocodileTearsActive
+                            ? 'linear-gradient(135deg, #2563EB, #9333EA)'
+                            : 'linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(168, 85, 247, 0.16))',
+                          color: crocodileTearsActive ? '#FFFFFF' : 'var(--md-sys-color-on-surface)',
+                          border: crocodileTearsActive
+                            ? '1px solid rgba(147, 197, 253, 0.85)'
+                            : '1px solid var(--md-sys-color-outline-variant)',
+                        }}
+                      >
+                        <span>🐊</span>
+                        <span>{crocodileTearsActive ? '演出中…' : '鳄鱼眼泪'}</span>
+                      </button>
+                    )}
+                    {onTriggerSteppedFoot && (
+                      <button
+                        type="button"
+                        data-action-stepped-foot=""
+                        aria-pressed={steppedFootActive}
+                        onClick={() => {
+                          onTriggerSteppedFoot();
+                          if (!steppedFootActive) onChangeSheet(null);
+                        }}
+                        className="md3-interactive h-10 px-2.5 rounded-[12px] text-[12.5px] font-semibold cursor-pointer flex items-center justify-center gap-1.5"
+                        style={{
+                          background: steppedFootActive
+                            ? 'linear-gradient(135deg, #DC2626, #EC4899)'
+                            : 'linear-gradient(135deg, rgba(239, 68, 68, 0.13), rgba(236, 72, 153, 0.16))',
+                          color: steppedFootActive ? '#FFFFFF' : 'var(--md-sys-color-on-surface)',
+                          border: steppedFootActive
+                            ? '1px solid rgba(252, 165, 165, 0.9)'
+                            : '1px solid var(--md-sys-color-outline-variant)',
+                        }}
+                      >
+                        <span>👠</span>
+                        <span>{steppedFootActive ? '暴怒中…' : '踩到我脚了'}</span>
+                      </button>
+                    )}
+                  </div>
+                )}
 
                 <div className="flex flex-col gap-1.5">
                   <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">

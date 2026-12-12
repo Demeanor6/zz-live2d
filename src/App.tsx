@@ -4675,6 +4675,10 @@ export function App() {
           onSelectExpression={handleSelectExpression}
           activeVowelId={activeVowelId}
           onSelectVowel={handleSelectVowel}
+          crocodileTearsActive={crocodileTearsStart !== null}
+          onTriggerCrocodileTears={handleTriggerCrocodileTears}
+          steppedFootActive={steppedFootStart !== null}
+          onTriggerSteppedFoot={handleTriggerSteppedFoot}
           trackingConfig={trackingConfig}
           onChangeTrackingConfig={handleChangeTrackingConfig}
           telemetry={telemetry}

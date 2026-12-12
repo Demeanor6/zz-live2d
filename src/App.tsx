@@ -107,6 +107,12 @@ import {
   CrocodileTearsOverlay,
   applyCrocodileTearsToParams,
 } from './components/CrocodileTearsOverlay';
+import {
+  TouchReactionOverlay,
+  applyTouchReactionToParams,
+  pickRandomTouchReaction,
+  type TouchReactionState,
+} from './components/TouchReactionOverlay';
 import { filterParamDefinitionsForCapabilities } from './components/studioPanelModel';
 import { useStudioExtras } from './components/studioI18nExtras';
 import { useI18n } from './i18n/translations';
@@ -496,6 +502,36 @@ export function App() {
   const [crocodileTearsStart, setCrocodileTearsStart] = useState<number | null>(null);
   const crocodileTearsStartRef = useRef<number | null>(null);
   crocodileTearsStartRef.current = crocodileTearsStart;
+
+  const [touchReaction, setTouchReaction] = useState<TouchReactionState | null>(null);
+  const touchReactionRef = useRef<TouchReactionState | null>(null);
+  touchReactionRef.current = touchReaction;
+  const touchReactionSeqRef = useRef(0);
+  const lastTouchKindRef = useRef<TouchReactionState['kind'] | undefined>(undefined);
+
+  const triggerBodyTouch = useCallback((clientX: number, clientY: number) => {
+    if (crocodileTearsStartRef.current !== null) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const [cx, cy] = clientToClip(canvas, clientX, clientY);
+    const { zoom, panX, panY } = renderOptionsRef.current;
+    const mx = (cx - panX) / (zoom || 1);
+    const my = (cy - panY) / (zoom || 1);
+    // Hit test within the character's head/body/dress silhouette in normalized model space
+    if (Math.abs(mx) > 0.55 || my < -0.96 || my > 0.92) return;
+    const kind = pickRandomTouchReaction(lastTouchKindRef.current);
+    lastTouchKindRef.current = kind;
+    const next: TouchReactionState = {
+      id: ++touchReactionSeqRef.current,
+      kind,
+      startedAt: performance.now(),
+      clientX,
+      clientY,
+      sideSign: mx >= 0 ? 1 : -1,
+    };
+    touchReactionRef.current = next;
+    setTouchReaction(next);
+  }, []);
 
   const handleTriggerCrocodileTears = useCallback(() => {
     const now = performance.now();
@@ -2083,6 +2119,14 @@ export function App() {
         } else {
           crocodileTearsStartRef.current = null;
           setCrocodileTearsStart(null);
+        }
+      } else if (touchReactionRef.current !== null) {
+        const alive = applyTouchReactionToParams(mainInput, touchReactionRef.current, now);
+        if (alive) {
+          mainAutoBlink = false;
+        } else {
+          touchReactionRef.current = null;
+          setTouchReaction(null);
         }
       }
 
@@ -4055,8 +4099,17 @@ export function App() {
     }));
   };
 
-  const handleStageMouseUp = () => {
+  const handleStageMouseUp = (e: React.MouseEvent) => {
+    const wasDragging = isDraggingRef.current;
     isDraggingRef.current = false;
+    if (
+      wasDragging &&
+      e.type === 'mouseup' &&
+      e.target === canvasRef.current &&
+      Math.hypot(e.clientX - dragStartRef.current.x, e.clientY - dragStartRef.current.y) < 6
+    ) {
+      triggerBodyTouch(e.clientX, e.clientY);
+    }
   };
 
   const handleStageDoubleClick = (e: React.MouseEvent) => {
@@ -4147,6 +4200,18 @@ export function App() {
   };
 
   const handleStageTouchEnd = (e: React.TouchEvent) => {
+    const g = touchGestureRef.current;
+    if (
+      e.type === 'touchend' &&
+      g.mode === 'single' &&
+      e.changedTouches.length === 1 &&
+      e.touches.length === 0
+    ) {
+      const t = e.changedTouches[0];
+      if (Math.hypot(t.clientX - g.startX, t.clientY - g.startY) < 10) {
+        triggerBodyTouch(t.clientX, t.clientY);
+      }
+    }
     if (e.touches.length === 0) {
       touchGestureRef.current.mode = 'none';
     }
@@ -5341,6 +5406,7 @@ export function App() {
           renderOptions={renderOptions}
         />
       )}
+      {!isObsMode && <TouchReactionOverlay reaction={touchReaction} />}
 
       {/* Adaptive Toast Notification with optional Undo button */}
       {toast && (

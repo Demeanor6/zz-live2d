@@ -11,11 +11,11 @@
     453
   ],
   "eyeLCenter": [
-    614,
+    610,
     358
   ],
   "eyeRCenter": [
-    536,
+    540,
     358
   ],
   "mouthCenter": [
@@ -298,17 +298,17 @@
       "group": "face",
       "zIndex": 12,
       "pivot": [
-        536,
+        540,
         358
       ],
       "meshCols": 8,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_R_sclera.png",
       "bounds": {
-        "x": 514,
-        "y": 347,
-        "w": 44,
-        "h": 23
+        "x": 516,
+        "y": 345,
+        "w": 48,
+        "h": 26
       },
       "visible": true,
       "opacity": 1
@@ -320,17 +320,17 @@
       "group": "face",
       "zIndex": 13,
       "pivot": [
-        614,
+        610,
         358
       ],
       "meshCols": 8,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_L_sclera.png",
       "bounds": {
-        "x": 592,
-        "y": 347,
-        "w": 44,
-        "h": 23
+        "x": 586,
+        "y": 345,
+        "w": 48,
+        "h": 26
       },
       "visible": true,
       "opacity": 1
@@ -342,17 +342,17 @@
       "group": "face",
       "zIndex": 14,
       "pivot": [
-        536,
+        540,
         358
       ],
       "meshCols": 6,
       "meshRows": 6,
       "src": "./characters/zz798/parts/eye_R_iris.png",
       "bounds": {
-        "x": 522,
-        "y": 344,
-        "w": 29,
-        "h": 29
+        "x": 525,
+        "y": 342,
+        "w": 31,
+        "h": 33
       },
       "visible": true,
       "opacity": 1,
@@ -365,17 +365,17 @@
       "group": "face",
       "zIndex": 15,
       "pivot": [
-        614,
+        610,
         358
       ],
       "meshCols": 6,
       "meshRows": 6,
       "src": "./characters/zz798/parts/eye_L_iris.png",
       "bounds": {
-        "x": 600,
-        "y": 344,
-        "w": 29,
-        "h": 29
+        "x": 595,
+        "y": 342,
+        "w": 31,
+        "h": 33
       },
       "visible": true,
       "opacity": 1,
@@ -388,17 +388,17 @@
       "group": "face",
       "zIndex": 16,
       "pivot": [
-        536,
+        540,
         358
       ],
       "meshCols": 4,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_R_highlight_sub.png",
       "bounds": {
-        "x": 528,
+        "x": 531,
         "y": 358,
-        "w": 18,
-        "h": 12
+        "w": 20,
+        "h": 13
       },
       "visible": true,
       "opacity": 1,
@@ -411,17 +411,17 @@
       "group": "face",
       "zIndex": 17,
       "pivot": [
-        614,
+        610,
         358
       ],
       "meshCols": 4,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_L_highlight_sub.png",
       "bounds": {
-        "x": 606,
+        "x": 601,
         "y": 358,
-        "w": 18,
-        "h": 12
+        "w": 20,
+        "h": 13
       },
       "visible": true,
       "opacity": 1,
@@ -434,17 +434,17 @@
       "group": "face",
       "zIndex": 18,
       "pivot": [
-        536,
+        540,
         358
       ],
       "meshCols": 4,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_R_highlight_main.png",
       "bounds": {
-        "x": 525,
-        "y": 348,
-        "w": 21,
-        "h": 12
+        "x": 528,
+        "y": 347,
+        "w": 23,
+        "h": 13
       },
       "visible": true,
       "opacity": 1,
@@ -457,17 +457,17 @@
       "group": "face",
       "zIndex": 19,
       "pivot": [
-        614,
+        610,
         358
       ],
       "meshCols": 4,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_L_highlight_main.png",
       "bounds": {
-        "x": 603,
-        "y": 348,
-        "w": 21,
-        "h": 12
+        "x": 598,
+        "y": 347,
+        "w": 23,
+        "h": 13
       },
       "visible": true,
       "opacity": 1,
@@ -480,17 +480,17 @@
       "group": "face",
       "zIndex": 20,
       "pivot": [
-        536,
+        540,
         358
       ],
       "meshCols": 4,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_R_starry.png",
       "bounds": {
-        "x": 524,
-        "y": 346,
-        "w": 25,
-        "h": 25
+        "x": 527,
+        "y": 345,
+        "w": 27,
+        "h": 27
       },
       "visible": true,
       "opacity": 1,
@@ -503,17 +503,17 @@
       "group": "face",
       "zIndex": 21,
       "pivot": [
-        614,
+        610,
         358
       ],
       "meshCols": 4,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_L_starry.png",
       "bounds": {
-        "x": 602,
-        "y": 346,
-        "w": 25,
-        "h": 25
+        "x": 597,
+        "y": 345,
+        "w": 27,
+        "h": 27
       },
       "visible": true,
       "opacity": 1,
@@ -526,17 +526,17 @@
       "group": "face",
       "zIndex": 22,
       "pivot": [
-        536,
+        540,
         358
       ],
       "meshCols": 6,
       "meshRows": 2,
       "src": "./characters/zz798/parts/eye_R_lashes_lower.png",
       "bounds": {
-        "x": 517,
-        "y": 361,
-        "w": 38,
-        "h": 10
+        "x": 519,
+        "y": 362,
+        "w": 42,
+        "h": 11
       },
       "visible": true,
       "opacity": 1
@@ -548,17 +548,17 @@
       "group": "face",
       "zIndex": 23,
       "pivot": [
-        614,
+        610,
         358
       ],
       "meshCols": 6,
       "meshRows": 2,
       "src": "./characters/zz798/parts/eye_L_lashes_lower.png",
       "bounds": {
-        "x": 595,
+        "x": 589,
         "y": 361,
-        "w": 38,
-        "h": 10
+        "w": 42,
+        "h": 12
       },
       "visible": true,
       "opacity": 1
@@ -570,17 +570,17 @@
       "group": "face",
       "zIndex": 24,
       "pivot": [
-        536,
+        540,
         358
       ],
       "meshCols": 8,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_R_lashes_upper.png",
       "bounds": {
-        "x": 509,
-        "y": 342,
-        "w": 51,
-        "h": 24
+        "x": 510,
+        "y": 340,
+        "w": 56,
+        "h": 26
       },
       "visible": true,
       "opacity": 1
@@ -592,17 +592,17 @@
       "group": "face",
       "zIndex": 25,
       "pivot": [
-        614,
+        610,
         358
       ],
       "meshCols": 8,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_L_lashes_upper.png",
       "bounds": {
-        "x": 591,
-        "y": 342,
-        "w": 50,
-        "h": 24
+        "x": 584,
+        "y": 340,
+        "w": 56,
+        "h": 26
       },
       "visible": true,
       "opacity": 1
@@ -614,17 +614,17 @@
       "group": "face",
       "zIndex": 26,
       "pivot": [
-        536,
+        540,
         358
       ],
       "meshCols": 6,
       "meshRows": 2,
       "src": "./characters/zz798/parts/eye_R_crease.png",
       "bounds": {
-        "x": 518,
-        "y": 338,
-        "w": 36,
-        "h": 14
+        "x": 521,
+        "y": 336,
+        "w": 39,
+        "h": 15
       },
       "visible": true,
       "opacity": 1
@@ -636,17 +636,17 @@
       "group": "face",
       "zIndex": 27,
       "pivot": [
-        614,
+        610,
         358
       ],
       "meshCols": 6,
       "meshRows": 2,
       "src": "./characters/zz798/parts/eye_L_crease.png",
       "bounds": {
-        "x": 596,
-        "y": 338,
-        "w": 36,
-        "h": 14
+        "x": 591,
+        "y": 336,
+        "w": 39,
+        "h": 15
       },
       "visible": true,
       "opacity": 1
@@ -658,17 +658,17 @@
       "group": "face",
       "zIndex": 28,
       "pivot": [
-        536,
+        540,
         358
       ],
       "meshCols": 8,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_R_closed.png",
       "bounds": {
-        "x": 505,
-        "y": 346,
-        "w": 55,
-        "h": 21
+        "x": 507,
+        "y": 344,
+        "w": 59,
+        "h": 23
       },
       "visible": true,
       "opacity": 1
@@ -680,17 +680,17 @@
       "group": "face",
       "zIndex": 29,
       "pivot": [
-        614,
+        610,
         358
       ],
       "meshCols": 8,
       "meshRows": 4,
       "src": "./characters/zz798/parts/eye_L_closed.png",
       "bounds": {
-        "x": 592,
-        "y": 346,
-        "w": 54,
-        "h": 21
+        "x": 585,
+        "y": 344,
+        "w": 59,
+        "h": 23
       },
       "visible": true,
       "opacity": 1
@@ -836,17 +836,17 @@
       "group": "face",
       "zIndex": 36,
       "pivot": [
-        535.5,
-        331.5
+        539.5,
+        330
       ],
       "meshCols": 8,
       "meshRows": 2,
       "src": "./characters/zz798/parts/brow_R.png",
       "bounds": {
-        "x": 516,
-        "y": 327,
+        "x": 520,
+        "y": 326,
         "w": 40,
-        "h": 10
+        "h": 9
       },
       "visible": true,
       "opacity": 1
@@ -858,17 +858,17 @@
       "group": "face",
       "zIndex": 37,
       "pivot": [
-        613.5,
-        331.5
+        609.5,
+        330
       ],
       "meshCols": 8,
       "meshRows": 2,
       "src": "./characters/zz798/parts/brow_L.png",
       "bounds": {
-        "x": 594,
-        "y": 327,
+        "x": 590,
+        "y": 326,
         "w": 40,
-        "h": 10
+        "h": 9
       },
       "visible": true,
       "opacity": 1

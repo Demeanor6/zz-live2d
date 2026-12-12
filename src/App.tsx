@@ -95,7 +95,6 @@ import { TrackingDock } from './components/TrackingDock';
 import { InspectorPanel, type InspectorTab } from './components/InspectorPanel';
 import { MiniStagePipView } from './components/MiniStagePipView';
 import { MobileStudioChrome, type MobileSheetId } from './components/MobileStudioChrome';
-import { WorkshopShelf } from './components/WorkshopShelf';
 import { itemSlug } from './sarCard/sarPresets';
 import { CommandPalette } from './components/CommandPalette';
 import { CubismExportDialog, type CubismExportSummary } from './components/CubismExportDialog';
@@ -4514,8 +4513,6 @@ export function App() {
                 onExportCubism={handleExportCubism}
                 cubismExportBusy={cubismExportBusy}
               />
-
-              <WorkshopShelf placement="desktop" />
             </>
           )}
         </>

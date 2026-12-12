@@ -176,17 +176,9 @@ if (parsedPacks.length === 0) {
   throw new Error('No character packs found under src/characters/*/pack.json');
 }
 
-/** Vite inlines this at build time. Unset / any value other than true|1 hides Dafeiyu. */
-function envFlagEnabled(value: string | boolean | undefined): boolean {
-  return value === true || value === 'true' || value === '1';
-}
-
 function isPackEnabled(pack: CharacterPack): boolean {
   if (pack.disabled) return false;
-  if (pack.id === 'dafeiyu') {
-    return envFlagEnabled(import.meta.env.VITE_SHOW_DAFEIYU);
-  }
-  return true;
+  return pack.id === 'zz798';
 }
 
 const visiblePacks = parsedPacks.filter(isPackEnabled);

@@ -2,10 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
   Compass,
   Crosshair,
-  Ellipsis,
   FlipHorizontal2,
-  Gem,
-  WandSparkles,
   Hand,
   Layers,
   Maximize2,
@@ -28,7 +25,6 @@ import {
   AlertCircle,
   CheckCircle2,
 } from 'lucide-react';
-import { SAR_CARD_COPY } from '../sarCard/sarCardI18n';
 import {
   EXPRESSION_PRESETS,
   VOWEL_PRESETS,
@@ -54,8 +50,6 @@ import { StudioSlider } from './StudioSlider';
 import { SpeechPanel, useSpeechDict } from './SpeechPanel';
 import { useI18n } from '../i18n/translations';
 import { LayerEditor, PhysicsEditor } from './StudioEditors';
-import { BrandLink } from './BrandLinkWithGuide';
-import { WorkshopShelf } from './WorkshopShelf';
 
 export type MobileSheetId =
   | 'expr'
@@ -250,54 +244,12 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
         style={{ top: 'max(8px, env(safe-area-inset-top))' }}
       >
         <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <BrandLink compact />
           <CharacterSwitcher
             activeCharacterId={activeCharacterId}
             onSelectCharacter={onSelectCharacter}
             compact
             loading={characterLoading}
           />
-        </div>
-
-        <div className="flex items-center gap-1 shrink-0">
-        {onToggleHoloCard && (
-          <button
-            type="button"
-            onClick={onToggleHoloCard}
-            aria-pressed={holoCardOpen}
-            aria-label={t.holoCardModeTooltip}
-            data-tooltip={t.holoCardModeTooltip}
-            className="md3-interactive w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
-            style={{
-              background: holoCardOpen
-                ? 'var(--md-sys-color-primary)'
-                : 'var(--md-sys-color-surface-container)',
-              color: holoCardOpen
-                ? 'var(--md-sys-color-on-primary)'
-                : 'var(--md-sys-color-on-surface)',
-            }}
-          >
-            <Gem className="w-5 h-5" />
-          </button>
-        )}
-        {onToggleSarCard && (
-          <button
-            type="button"
-            onClick={onToggleSarCard}
-            aria-pressed={sarCardOpen}
-            aria-label={SAR_CARD_COPY[locale].tooltip}
-            data-tooltip={SAR_CARD_COPY[locale].tooltip}
-            className="md3-interactive w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
-            style={{
-              background: sarCardOpen ? 'var(--md-sys-color-primary)' : 'var(--md-sys-color-surface-container)',
-              color: sarCardOpen ? 'var(--md-sys-color-on-primary)' : 'var(--md-sys-color-on-surface)',
-            }}
-          >
-            <WandSparkles className="w-5 h-5" />
-          </button>
-        )}
-          <button type="button" aria-label={t.moreTools} aria-haspopup="dialog" onClick={onOpenTools}
-            className="studio-more md3-interactive"><Ellipsis size={20} /></button>
         </div>
       </header>
 
@@ -380,10 +332,6 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
           </div>
         )}
       </div>
-
-      {!activeSheet && !auxiliaryOpen && !holoCardOpen && (
-        <WorkshopShelf placement="mobile" />
-      )}
 
       {/* 3. Quick Floating Mode Switcher Pill (visible when no bottom sheet is open) */}
       {!activeSheet && !auxiliaryOpen && (

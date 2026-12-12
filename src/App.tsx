@@ -9,7 +9,6 @@ import {
   Redo2,
   RotateCcw,
   Sparkles,
-  SquareDashedMousePointer,
   Undo2,
   Unlock,
   ZoomIn,
@@ -103,7 +102,6 @@ import { CUBISM_EXPORT_COPY } from './export/cubismPrompt';
 import { ShortcutHelpModal } from './components/ShortcutHelpModal';
 import { REGION_FEEDBACK_COPY, RegionFeedback } from './components/RegionFeedback';
 import { StudioTools, ShareFallback } from './components/StudioTools';
-import { StudioTour, TourInvite, TOUR_DONE_KEY } from './components/StudioTour';
 import { filterParamDefinitionsForCapabilities } from './components/studioPanelModel';
 import { useStudioExtras } from './components/studioI18nExtras';
 import { useI18n } from './i18n/translations';
@@ -496,7 +494,6 @@ export function App() {
     setCastPanelOpen(false);
     setAccessoryPanelOpen(false);
   }, []);
-  const [tourOpen, setTourOpen] = useState(false);
   const backgroundLoadRef = useRef(0);
 
   // Session state machine: targetCharacterId is the requested pack; shownCharacterId tracks loaded rig
@@ -742,7 +739,7 @@ export function App() {
     setChromeHidden(false);
     setRegionFeedbackOpen(true);
   }, []);
-  const [regionFeedbackCount, setRegionFeedbackCount] = useState(0);
+  const [, setRegionFeedbackCount] = useState(0);
   const physicsRef = useLazyRef(() => new Live2DPhysicsEngine());
   const trackerRef = useLazyRef(() => new WebcamFaceTracker());
   const gyroTrackerRef = useLazyRef(() => new DeviceGyroTracker());
@@ -3984,24 +3981,7 @@ export function App() {
   const handleCloseCommandPalette = useCallback(() => setCommandPaletteOpen(false), []);
   const handleOpenShortcuts = useCallback(() => setShortcutsOpen(true), []);
   const handleCloseShortcuts = useCallback(() => setShortcutsOpen(false), []);
-  const handleReplayTour = useCallback(() => {
-    setMobileSheet(null);
-    setCastPanelOpen(false);
-    setAccessoryPanelOpen(false);
-    setRegionFeedbackOpen(false);
-    setHoloCardOpen(false);
-    setChromeHidden(false);
-    setTourOpen(true);
-  }, []);
-  const handleCloseTour = useCallback((markDone: boolean) => {
-    setTourOpen(false);
-    if (!markDone) return;
-    try {
-      window.localStorage.setItem(TOUR_DONE_KEY, '1');
-    } catch {
-      // ignore
-    }
-  }, []);
+  const handleReplayTour = useCallback(() => {}, []);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -4971,31 +4951,6 @@ export function App() {
               <Redo2 className="w-3.5 h-3.5" />
             </button>
 
-            <button
-              type="button"
-              disabled={miniStageOpen || petStatus.open}
-              onClick={regionFeedbackOpen ? closeRegionFeedback : openFeedback}
-              aria-pressed={regionFeedbackOpen}
-              className="md3-interactive relative w-7 h-7 rounded-full flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-default hover:bg-black/5 dark:hover:bg-white/10"
-              style={
-                regionFeedbackOpen
-                  ? { background: 'var(--md-sys-color-primary)', color: 'var(--md-sys-color-on-primary)' }
-                  : undefined
-              }
-              data-tooltip={REGION_FEEDBACK_COPY[locale].button}
-              aria-label={REGION_FEEDBACK_COPY[locale].button}
-            >
-              <SquareDashedMousePointer className="w-3.5 h-3.5" />
-              {regionFeedbackCount > 0 && (
-                <span
-                  className="absolute -top-1 -right-1 min-w-[14px] h-[14px] px-0.5 rounded-full text-[9px] font-bold font-mono-num flex items-center justify-center"
-                  style={{ background: '#ff2d2d', color: '#fff' }}
-                >
-                  {regionFeedbackCount}
-                </span>
-              )}
-            </button>
-
             <div className="w-px h-4 mx-0.5" style={{ background: 'var(--hig-separator)' }} />
 
             <button
@@ -5038,16 +4993,6 @@ export function App() {
               <Maximize2 className="w-3 h-3" />
               <span>{t.recenter}</span>
             </button>
-
-            {onlineLabel && (
-              <>
-                <div className="desktop-online w-px h-4 mx-0.5" style={{ background: 'var(--hig-separator)' }} />
-                <div className="desktop-online flex items-center gap-1.5 px-2 text-[11px] font-mono-num text-[var(--md-sys-color-on-surface-variant)]">
-                  <span className="w-2 h-2 rounded-full" style={{ background: '#49C936' }} />
-                  <span>{onlineLabel}</span>
-                </div>
-              </>
-            )}
           </div>
           </div>
         )}
@@ -5354,14 +5299,6 @@ export function App() {
           onConfirm={handleConfirmPrivacyOff}
         />
       )}
-      {!isObsMode && tourOpen && (
-        <StudioTour open={tourOpen} isMobile={isMobile} onClose={handleCloseTour} />
-      )}
-
-      {!isObsMode && !isInitialLoading && !loadError && !chromeHidden &&
-        !regionFeedbackOpen && !holoCardOpen && !sarCardOpen && !tourOpen && !window.location.search && (
-          <TourInvite onStart={handleReplayTour} />
-        )}
 
       {/* Adaptive Toast Notification with optional Undo button */}
       {toast && (

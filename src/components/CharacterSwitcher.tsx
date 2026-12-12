@@ -1,8 +1,6 @@
 import React, { useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import { copyTextToClipboard } from '../utils/clipboard';
 import { Check, ChevronDown, ExternalLink, LoaderCircle, X } from 'lucide-react';
-import banana from '../../docs/nano-banana.svg';
 import {
   getAllCharacterPacks,
   resolvePackCopy,
@@ -10,8 +8,6 @@ import {
 } from '../characters/registry';
 import type { CharacterId, CharacterPack } from '../characters/types';
 import { useI18n } from '../i18n/translations';
-import { SLOT_COPY, getPrompt } from '../workshop/antigravityPrompt';
-import { AntigravityCopiedDialog } from './AntigravityCopiedDialog';
 
 interface CharacterSwitcherProps {
   activeCharacterId: CharacterId;
@@ -58,9 +54,6 @@ function Portrait({ pack, name }: { pack: CharacterPack; name: string }) {
 export const CharacterSwitcher: React.FC<CharacterSwitcherProps> = React.memo(
   ({ activeCharacterId, onSelectCharacter, compact = false, loading = false }) => {
     const { locale, t } = useI18n();
-    const slot = SLOT_COPY[locale];
-    const [promptOpen, setPromptOpen] = useState(false);
-    const [manualPrompt, setManualPrompt] = useState(false);
     const [open, setOpen] = useState(false);
     const trigger = useRef<HTMLButtonElement>(null);
     const dialog = useRef<HTMLDialogElement>(null);
@@ -107,12 +100,6 @@ export const CharacterSwitcher: React.FC<CharacterSwitcherProps> = React.memo(
         panel.close();
       };
     }, [open]);
-
-    const handleCopySlot = async () => {
-      setOpen(false);
-      setManualPrompt(!(await copyTextToClipboard(getPrompt(locale, 'capsule'))));
-      setPromptOpen(true);
-    };
 
     return (
       <>
@@ -203,20 +190,10 @@ export const CharacterSwitcher: React.FC<CharacterSwitcherProps> = React.memo(
                   </div>
                 );
               })}
-              {activeTab === '' && (
-                <button type="button" className="character-card character-apply" aria-label={slot.label} aria-description={slot.title}
-                  onClick={() => void handleCopySlot()}>
-                  <span className="character-portrait">
-                    <img className="character-banana" src={banana} alt="" />
-                  </span>
-                  <span className="block truncate py-2 px-1">{slot.label}</span>
-                </button>
-              )}
             </div>
           </dialog>,
           document.body
         )}
-        <AntigravityCopiedDialog manual={manualPrompt} open={promptOpen} onClose={() => setPromptOpen(false)} />
       </>
     );
   }

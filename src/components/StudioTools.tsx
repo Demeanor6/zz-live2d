@@ -12,10 +12,6 @@ import type { Md3Backdrop } from '../stage/md3Backdrops';
 import type { RenderOptions } from '../types/live2d';
 import { Md3BackdropSelect } from './Md3BackdropSelect';
 import type { MusicChoice } from './OptionMenu';
-import {
-  BilibiliLogoIcon, BILIBILI_URL, DiscordLogoIcon, DISCORD_URL, GitHubLogoIcon,
-  GITHUB_REPO_URL, productUrl, QQLogoIcon, QQ_GROUP_URL, XLogoIcon, X_POST_URL,
-} from './BrandLinkWithGuide';
 
 interface Props {
   mobile: boolean;
@@ -87,13 +83,6 @@ export function StudioTools(p: Props) {
     p.onClose();
     action();
   };
-  const sources = [
-    [GITHUB_REPO_URL, 'GitHub', t.githubTooltip, <GitHubLogoIcon />],
-    [BILIBILI_URL, 'Bilibili', t.biliTooltip, <BilibiliLogoIcon />],
-    [X_POST_URL, 'X', t.xPostTooltip, <XLogoIcon />],
-    [QQ_GROUP_URL, 'QQ', t.qqTooltip, <QQLogoIcon />],
-    [DISCORD_URL, 'Discord', t.discordTooltip, <DiscordLogoIcon />],
-  ] as const;
   return (
     <Panel title={t.moreTools} onClose={p.onClose}>
       <div className="tool-grid">
@@ -172,20 +161,6 @@ export function StudioTools(p: Props) {
           <Grid3X3 />{t.wireframe}
         </button>
         <button type="button" onClick={() => run(p.onHide)}><EyeOff />{t.hideChrome}</button>
-      </div>
-      <h3>{t.communityLinks} {p.online && <span className="font-normal"> · {p.online}</span>}</h3>
-      <div className="tool-links">
-        {sources.map(([href, name, title, icon]) => (
-          <a key={href} href={href} target="_blank" rel="noopener noreferrer" title={title} aria-label={title}>
-            {icon}{name}
-          </a>
-        ))}
-      </div>
-      <div className="mt-3 flex flex-wrap justify-between gap-x-3 text-xs text-[var(--md-sys-color-primary)]">
-        <a className="py-2 underline-offset-4 hover:underline" target="_blank" rel="noopener noreferrer"
-          href={productUrl(locale, 'guide_cta')} title={t.guideDesc}>{t.guideTitle} ↗</a>
-        <a className="py-2 underline-offset-4 hover:underline" target="_blank" rel="noopener noreferrer"
-          href={QQ_GROUP_URL}>{t.qqSupportTitle} ↗</a>
       </div>
     </Panel>
   );

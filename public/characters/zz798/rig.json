@@ -836,15 +836,15 @@
       "group": "face",
       "zIndex": 36,
       "pivot": [
-        534.5,
-        324.5
+        535.5,
+        331.5
       ],
       "meshCols": 8,
       "meshRows": 2,
       "src": "./characters/zz798/parts/brow_R.png",
       "bounds": {
-        "x": 515,
-        "y": 320,
+        "x": 516,
+        "y": 327,
         "w": 40,
         "h": 10
       },
@@ -858,15 +858,15 @@
       "group": "face",
       "zIndex": 37,
       "pivot": [
-        614.5,
-        324.5
+        613.5,
+        331.5
       ],
       "meshCols": 8,
       "meshRows": 2,
       "src": "./characters/zz798/parts/brow_L.png",
       "bounds": {
-        "x": 595,
-        "y": 320,
+        "x": 594,
+        "y": 327,
         "w": 40,
         "h": 10
       },

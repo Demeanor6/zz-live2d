@@ -113,6 +113,11 @@ import {
   pickRandomTouchReaction,
   type TouchReactionState,
 } from './components/TouchReactionOverlay';
+import {
+  STEPPED_FOOT_DURATION_MS,
+  SteppedFootOverlay,
+  applySteppedFootToParams,
+} from './components/SteppedFootOverlay';
 import { filterParamDefinitionsForCapabilities } from './components/studioPanelModel';
 import { useStudioExtras } from './components/studioI18nExtras';
 import { useI18n } from './i18n/translations';
@@ -503,14 +508,37 @@ export function App() {
   const crocodileTearsStartRef = useRef<number | null>(null);
   crocodileTearsStartRef.current = crocodileTearsStart;
 
+  const [steppedFootStart, setSteppedFootStart] = useState<number | null>(null);
+  const steppedFootStartRef = useRef<number | null>(null);
+  steppedFootStartRef.current = steppedFootStart;
+
   const [touchReaction, setTouchReaction] = useState<TouchReactionState | null>(null);
   const touchReactionRef = useRef<TouchReactionState | null>(null);
   touchReactionRef.current = touchReaction;
   const touchReactionSeqRef = useRef(0);
   const lastTouchKindRef = useRef<TouchReactionState['kind'] | undefined>(undefined);
 
+  const handleTriggerSteppedFoot = useCallback(() => {
+    const now = performance.now();
+    if (
+      steppedFootStartRef.current !== null &&
+      now - steppedFootStartRef.current < STEPPED_FOOT_DURATION_MS
+    ) {
+      steppedFootStartRef.current = null;
+      setSteppedFootStart(null);
+      return;
+    }
+    // Clear competing actions cleanly
+    crocodileTearsStartRef.current = null;
+    setCrocodileTearsStart(null);
+    touchReactionRef.current = null;
+    setTouchReaction(null);
+    steppedFootStartRef.current = now;
+    setSteppedFootStart(now);
+  }, []);
+
   const triggerBodyTouch = useCallback((clientX: number, clientY: number) => {
-    if (crocodileTearsStartRef.current !== null) return;
+    if (crocodileTearsStartRef.current !== null || steppedFootStartRef.current !== null) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const [cx, cy] = clientToClip(canvas, clientX, clientY);
@@ -521,6 +549,11 @@ export function App() {
     // Aspect-corrected silhouette hit test (tighter around head/torso, slightly wider for skirt)
     const maxHalfW = my < -0.15 ? 0.36 : my > 0.35 ? 0.24 : 0.32;
     if (Math.abs(mx) > maxHalfW || my < -0.92 || my > 0.86) return;
+    // Clicking/stepping on her high heels / feet triggers "踩到我脚了" rage punch!
+    if (my < -0.58 && Math.abs(mx) <= 0.22) {
+      handleTriggerSteppedFoot();
+      return;
+    }
     const kind = pickRandomTouchReaction(lastTouchKindRef.current);
     lastTouchKindRef.current = kind;
     const next: TouchReactionState = {
@@ -533,7 +566,7 @@ export function App() {
     };
     touchReactionRef.current = next;
     setTouchReaction(next);
-  }, []);
+  }, [handleTriggerSteppedFoot]);
 
   const handleTriggerCrocodileTears = useCallback(() => {
     const now = performance.now();
@@ -2113,7 +2146,16 @@ export function App() {
         }
       }
 
-      if (crocodileTearsStartRef.current !== null) {
+      if (steppedFootStartRef.current !== null) {
+        const sfElapsed = now - steppedFootStartRef.current;
+        if (sfElapsed < STEPPED_FOOT_DURATION_MS) {
+          applySteppedFootToParams(mainInput, sfElapsed);
+          mainAutoBlink = false;
+        } else {
+          steppedFootStartRef.current = null;
+          setSteppedFootStart(null);
+        }
+      } else if (crocodileTearsStartRef.current !== null) {
         const ctElapsed = now - crocodileTearsStartRef.current;
         if (ctElapsed < CROCODILE_TEARS_DURATION_MS) {
           applyCrocodileTearsToParams(mainInput, ctElapsed);
@@ -4571,6 +4613,8 @@ export function App() {
                 onToggleObsLockView={handleToggleObsLockView}
                 crocodileTearsActive={crocodileTearsStart !== null}
                 onTriggerCrocodileTears={handleTriggerCrocodileTears}
+                steppedFootActive={steppedFootStart !== null}
+                onTriggerSteppedFoot={handleTriggerSteppedFoot}
               />
 
               <InspectorPanel
@@ -5409,6 +5453,7 @@ export function App() {
         />
       )}
       {!isObsMode && <TouchReactionOverlay reaction={touchReaction} />}
+      {!isObsMode && <SteppedFootOverlay startedAt={steppedFootStart} />}
 
       {/* Adaptive Toast Notification with optional Undo button */}
       {toast && (

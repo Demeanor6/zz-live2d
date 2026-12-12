@@ -78,6 +78,8 @@ interface TrackingDockProps {
   onToggleObsLockView?: () => void;
   crocodileTearsActive?: boolean;
   onTriggerCrocodileTears?: () => void;
+  steppedFootActive?: boolean;
+  onTriggerSteppedFoot?: () => void;
 }
 
 export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
@@ -119,6 +121,8 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   onToggleObsLockView,
   crocodileTearsActive = false,
   onTriggerCrocodileTears,
+  steppedFootActive = false,
+  onTriggerSteppedFoot,
 }) => {
   const { locale, t } = useI18n();
   const extras = useStudioExtras(locale);
@@ -186,27 +190,53 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           })}
         </div>
 
-        {onTriggerCrocodileTears && (
-          <button
-            type="button"
-            data-action-crocodile-tears=""
-            aria-pressed={crocodileTearsActive}
-            onClick={onTriggerCrocodileTears}
-            className="md3-interactive w-full h-9 px-3 rounded-[12px] text-[12.5px] font-semibold cursor-pointer flex items-center justify-center gap-1.5"
-            style={{
-              background: crocodileTearsActive
-                ? 'linear-gradient(135deg, #2563EB, #9333EA)'
-                : 'linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(168, 85, 247, 0.16))',
-              color: crocodileTearsActive ? '#FFFFFF' : 'var(--md-sys-color-on-surface)',
-              border: crocodileTearsActive
-                ? '1px solid rgba(147, 197, 253, 0.85)'
-                : '1px solid var(--md-sys-color-outline-variant)',
-              boxShadow: crocodileTearsActive ? '0 4px 14px rgba(109, 40, 217, 0.35)' : 'none',
-            }}
-          >
-            <span>🐊</span>
-            <span>{crocodileTearsActive ? '鳄鱼眼泪 · 演出中…' : '鳄鱼眼泪'}</span>
-          </button>
+        {(onTriggerCrocodileTears || onTriggerSteppedFoot) && (
+          <div className="grid grid-cols-2 gap-1.5">
+            {onTriggerCrocodileTears && (
+              <button
+                type="button"
+                data-action-crocodile-tears=""
+                aria-pressed={crocodileTearsActive}
+                onClick={onTriggerCrocodileTears}
+                className="md3-interactive h-9 px-2 rounded-[12px] text-[12px] font-semibold cursor-pointer flex items-center justify-center gap-1 truncate"
+                style={{
+                  background: crocodileTearsActive
+                    ? 'linear-gradient(135deg, #2563EB, #9333EA)'
+                    : 'linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(168, 85, 247, 0.16))',
+                  color: crocodileTearsActive ? '#FFFFFF' : 'var(--md-sys-color-on-surface)',
+                  border: crocodileTearsActive
+                    ? '1px solid rgba(147, 197, 253, 0.85)'
+                    : '1px solid var(--md-sys-color-outline-variant)',
+                  boxShadow: crocodileTearsActive ? '0 4px 14px rgba(109, 40, 217, 0.35)' : 'none',
+                }}
+              >
+                <span>🐊</span>
+                <span className="truncate">{crocodileTearsActive ? '演出中…' : '鳄鱼眼泪'}</span>
+              </button>
+            )}
+            {onTriggerSteppedFoot && (
+              <button
+                type="button"
+                data-action-stepped-foot=""
+                aria-pressed={steppedFootActive}
+                onClick={onTriggerSteppedFoot}
+                className="md3-interactive h-9 px-2 rounded-[12px] text-[12px] font-semibold cursor-pointer flex items-center justify-center gap-1 truncate"
+                style={{
+                  background: steppedFootActive
+                    ? 'linear-gradient(135deg, #DC2626, #EC4899)'
+                    : 'linear-gradient(135deg, rgba(239, 68, 68, 0.13), rgba(236, 72, 153, 0.16))',
+                  color: steppedFootActive ? '#FFFFFF' : 'var(--md-sys-color-on-surface)',
+                  border: steppedFootActive
+                    ? '1px solid rgba(252, 165, 165, 0.9)'
+                    : '1px solid var(--md-sys-color-outline-variant)',
+                  boxShadow: steppedFootActive ? '0 4px 14px rgba(220, 38, 38, 0.35)' : 'none',
+                }}
+              >
+                <span>👠</span>
+                <span className="truncate">{steppedFootActive ? '暴怒中…' : '踩到我脚了'}</span>
+              </button>
+            )}
+          </div>
         )}
 
         {/* AIUEO Vowel Quick Row */}

@@ -102,6 +102,11 @@ import { CUBISM_EXPORT_COPY } from './export/cubismPrompt';
 import { ShortcutHelpModal } from './components/ShortcutHelpModal';
 import { REGION_FEEDBACK_COPY, RegionFeedback } from './components/RegionFeedback';
 import { StudioTools, ShareFallback } from './components/StudioTools';
+import {
+  CROCODILE_TEARS_DURATION_MS,
+  CrocodileTearsOverlay,
+  applyCrocodileTearsToParams,
+} from './components/CrocodileTearsOverlay';
 import { filterParamDefinitionsForCapabilities } from './components/studioPanelModel';
 import { useStudioExtras } from './components/studioI18nExtras';
 import { useI18n } from './i18n/translations';
@@ -488,6 +493,23 @@ export function App() {
   const initialQueryRef = useLazyRef(parseInitialQuery);
   const isObsMode = initialQueryRef.current.obsMode;
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [crocodileTearsStart, setCrocodileTearsStart] = useState<number | null>(null);
+  const crocodileTearsStartRef = useRef<number | null>(null);
+  crocodileTearsStartRef.current = crocodileTearsStart;
+
+  const handleTriggerCrocodileTears = useCallback(() => {
+    const now = performance.now();
+    if (
+      crocodileTearsStartRef.current !== null &&
+      now - crocodileTearsStartRef.current < CROCODILE_TEARS_DURATION_MS
+    ) {
+      crocodileTearsStartRef.current = null;
+      setCrocodileTearsStart(null);
+      return;
+    }
+    crocodileTearsStartRef.current = now;
+    setCrocodileTearsStart(now);
+  }, []);
   const [manualShare, setManualShare] = useState<{ url: string; title: string; note?: string } | null>(null);
   const handleOpenTools = useCallback(() => {
     setToolsOpen(true);
@@ -2050,6 +2072,17 @@ export function App() {
         } else {
           mainInput = mainHeldParamsRef.current;
           mainAutoBlink = true;
+        }
+      }
+
+      if (crocodileTearsStartRef.current !== null) {
+        const ctElapsed = now - crocodileTearsStartRef.current;
+        if (ctElapsed < CROCODILE_TEARS_DURATION_MS) {
+          applyCrocodileTearsToParams(mainInput, ctElapsed);
+          mainAutoBlink = false;
+        } else {
+          crocodileTearsStartRef.current = null;
+          setCrocodileTearsStart(null);
         }
       }
 
@@ -4469,6 +4502,8 @@ export function App() {
                 obsBridgeStatus={obsBridgeStatus}
                 obsLockView={obsLockView}
                 onToggleObsLockView={handleToggleObsLockView}
+                crocodileTearsActive={crocodileTearsStart !== null}
+                onTriggerCrocodileTears={handleTriggerCrocodileTears}
               />
 
               <InspectorPanel
@@ -5297,6 +5332,13 @@ export function App() {
           open={privacyConfirmOpen}
           onCancel={handleCancelPrivacyOff}
           onConfirm={handleConfirmPrivacyOff}
+        />
+      )}
+
+      {!isObsMode && (
+        <CrocodileTearsOverlay
+          startedAt={crocodileTearsStart}
+          renderOptions={renderOptions}
         />
       )}
 

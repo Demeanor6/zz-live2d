@@ -76,6 +76,8 @@ interface TrackingDockProps {
   obsBridgeStatus?: ObsBridgeStatus;
   obsLockView?: boolean;
   onToggleObsLockView?: () => void;
+  crocodileTearsActive?: boolean;
+  onTriggerCrocodileTears?: () => void;
 }
 
 export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
@@ -115,6 +117,8 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   obsBridgeStatus,
   obsLockView = false,
   onToggleObsLockView,
+  crocodileTearsActive = false,
+  onTriggerCrocodileTears,
 }) => {
   const { locale, t } = useI18n();
   const extras = useStudioExtras(locale);
@@ -181,6 +185,29 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             );
           })}
         </div>
+
+        {onTriggerCrocodileTears && (
+          <button
+            type="button"
+            data-action-crocodile-tears=""
+            aria-pressed={crocodileTearsActive}
+            onClick={onTriggerCrocodileTears}
+            className="md3-interactive w-full h-9 px-3 rounded-[12px] text-[12.5px] font-semibold cursor-pointer flex items-center justify-center gap-1.5"
+            style={{
+              background: crocodileTearsActive
+                ? 'linear-gradient(135deg, #2563EB, #9333EA)'
+                : 'linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(168, 85, 247, 0.16))',
+              color: crocodileTearsActive ? '#FFFFFF' : 'var(--md-sys-color-on-surface)',
+              border: crocodileTearsActive
+                ? '1px solid rgba(147, 197, 253, 0.85)'
+                : '1px solid var(--md-sys-color-outline-variant)',
+              boxShadow: crocodileTearsActive ? '0 4px 14px rgba(109, 40, 217, 0.35)' : 'none',
+            }}
+          >
+            <span>🐊</span>
+            <span>{crocodileTearsActive ? '鳄鱼眼泪 · 演出中…' : '鳄鱼眼泪'}</span>
+          </button>
+        )}
 
         {/* AIUEO Vowel Quick Row */}
         <div

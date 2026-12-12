@@ -515,10 +515,12 @@ export function App() {
     if (!canvas) return;
     const [cx, cy] = clientToClip(canvas, clientX, clientY);
     const { zoom, panX, panY } = renderOptionsRef.current;
-    const mx = (cx - panX) / (zoom || 1);
+    const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const mx = ((cx - panX) / (zoom || 1)) * aspect;
     const my = (cy - panY) / (zoom || 1);
-    // Hit test within the character's head/body/dress silhouette in normalized model space
-    if (Math.abs(mx) > 0.55 || my < -0.96 || my > 0.92) return;
+    // Aspect-corrected silhouette hit test (tighter around head/torso, slightly wider for skirt)
+    const maxHalfW = my < -0.15 ? 0.36 : my > 0.35 ? 0.24 : 0.32;
+    if (Math.abs(mx) > maxHalfW || my < -0.92 || my > 0.86) return;
     const kind = pickRandomTouchReaction(lastTouchKindRef.current);
     lastTouchKindRef.current = kind;
     const next: TouchReactionState = {

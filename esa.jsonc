@@ -1,0 +1,9 @@
+{
+  "name": "zz798-live2d",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build:esa",
+  "assets": {
+    "directory": "./dist",
+    "notFoundStrategy": "singlePageApplication"
+  }
+}
